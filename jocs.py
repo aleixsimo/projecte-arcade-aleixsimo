@@ -3,10 +3,10 @@ import random
 
 # Joc de pedra, paper, tisora
 def janken():
-    # 1. Creem una instància del robot per poder jugar contra ell
+    # Creem una instància del robot per poder jugar contra ell
     bot = robot.robot()
     
-    # 2. Variables locals per guardar el marcador
+    # Variables locals per guardar el marcador
     punts_jugador = 0
     punts_robot = 0
     ronda_actual = 1
@@ -16,14 +16,14 @@ def janken():
     print("1. El primer que arribi a 3 victòries")
     print("2. Jugar un total de 5 rondes")
     
-    # Validem que l'usuari triï una opció vàlida (1 o 2)
+    # Validem que l'usuari escullï una opció vàlida (1 o 2)
     mode = ""
     while mode not in ["1", "2"]:
         mode = input("Selecciona modalitat (1 o 2): ").strip()
         if mode not in ["1", "2"]:
             print("Opció incorrecta. Introdueix 1 o 2.")
 
-    # 3. Bucle de la partida
+    # Bucle de la partida
     partida_en_curs = True
     while partida_en_curs:
         print(f"\n--- Ronda {ronda_actual} ---")
@@ -39,7 +39,7 @@ def janken():
         jugada_bot = bot.playing()
         print(f"El robot ha tret: {jugada_bot}")
         
-        # 4. Comparem les jugades de la ronda
+        # Comparem les jugades de la ronda
         if jugada_usuari == jugada_bot:
             print("-> Empat en aquesta ronda!")
             
@@ -55,7 +55,7 @@ def janken():
             
         ronda_actual += 1
 
-        # 5. Comprovem si la partida s'ha d'acabar segons el mode triat
+        # Comprovem si la partida s'ha d'acabar segons el mode triat
         if mode == "1":
             # El primer a 3 victòries
             if punts_jugador == 3 or punts_robot == 3:
@@ -66,7 +66,7 @@ def janken():
             if ronda_actual > 5:
                 partida_en_curs = False
 
-    # 6. Resultat final de la partida
+    # Resultat final de la partida
     print("\n===============================")
     print(f"RESULTAT FINAL: Tu {punts_jugador} - {punts_robot} Robot")
     if punts_jugador > punts_robot:
@@ -80,19 +80,19 @@ def janken():
 # Joc de endevinar el número
 
 def nana():
-    # 1. Generem el número secret entre 1 i 100
+    # Generem el número secret entre 1 i 100
     numero_secret = random.randint(1, 100)
     intents = 0
     endevinat = False
     
     print("\n--- ENDEVINA EL NÚMERO ---")
-    print("He pensat un número entre 1 i 100. Pots endevinar quin és?")
+    print("He escollit un número entre 1 i 100. Pots endevinar quin és?")
     
-    # 2. Bucle fins que l'usuari encerti
+    # Bucle fins que l'usuari encerti
     while not endevinat:
         entrada = input("\nIntrodueix el teu número: ").strip()
         
-        # 3. Validem que realment hagi escrit un número enter
+        # Validem que realment hagi escrit un número enter
         try:
             intent_usuari = int(entrada)
         except ValueError:
@@ -101,7 +101,7 @@ def nana():
             
         intents += 1
         
-        # 4. Comparem el número i donem pistes
+        # Comparem el número i donem pistes
         if intent_usuari < numero_secret:
             print("Massa baix! El número secret és més gran.")
         elif intent_usuari > numero_secret:

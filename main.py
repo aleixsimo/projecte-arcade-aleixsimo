@@ -22,7 +22,7 @@ def main():
             jocs.nana()
             
         elif opcio == "S":
-            # Missatge de comiat i trencament del bucle
+            # Missatge de trencament del bucle
             print("\nGràcies per jugar al Mini Arcade! Fins aviat!")
             break
             
@@ -30,7 +30,6 @@ def main():
             # Si l'usuari escriu qualsevol altra cosa
             print("\n[ERROR] Opció no vàlida. Si us plau, tria 1, 2 o S.")
 
-# Aquesta línia assegura que la funció main() s'executi només
-# quan obrim aquest fitxer directament
+# Aquesta línia assegura que la funció main() s'executi només quan obrim aquest fitxer directament
 if __name__ == "__main__":
     main()
